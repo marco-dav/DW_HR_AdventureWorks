@@ -1,0 +1,9 @@
+DATABASES/
+*.mdf
+*.ldf
+*.bak
+.vs/
+bin/
+obj/
+*.user
+*.suo
