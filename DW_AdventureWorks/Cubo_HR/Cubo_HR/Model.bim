@@ -1,0 +1,643 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-EC",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/MARCO;DW_AdventureWorks",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "MARCO",
+            "database": "DW_AdventureWorks"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "marco;DW_AdventureWorks",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimDate",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "FullDateAlternateKey",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "FullDateAlternateKey"
+          },
+          {
+            "name": "DayNumberOfWeek",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfWeek"
+          },
+          {
+            "name": "DayNameOfWeek",
+            "dataType": "string",
+            "sourceColumn": "DayNameOfWeek",
+            "sortByColumn": "DayNumberOfWeek"
+          },
+          {
+            "name": "DayNumberOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfMonth"
+          },
+          {
+            "name": "DayNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "DayNumberOfYear"
+          },
+          {
+            "name": "WeekNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "WeekNumberOfYear"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sortByColumn": "MonthNumberOfYear"
+          },
+          {
+            "name": "MonthNumberOfYear",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumberOfYear"
+          },
+          {
+            "name": "CalendarQuarter",
+            "dataType": "int64",
+            "sourceColumn": "CalendarQuarter"
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear"
+          },
+          {
+            "name": "CalendarSemester",
+            "dataType": "int64",
+            "sourceColumn": "CalendarSemester"
+          },
+          {
+            "name": "FiscalQuarter",
+            "dataType": "int64",
+            "sourceColumn": "FiscalQuarter"
+          },
+          {
+            "name": "FiscalYear",
+            "dataType": "int64",
+            "sourceColumn": "FiscalYear"
+          },
+          {
+            "name": "FiscalSemester",
+            "dataType": "int64",
+            "sourceColumn": "FiscalSemester"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    Common_DimDate = Source{[Schema=\"Common\",Item=\"DimDate\"]}[Data]",
+                "in",
+                "    Common_DimDate"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "CalendarYear",
+                "ordinal": 0,
+                "column": "CalendarYear"
+              },
+              {
+                "name": "CalendarQuarter",
+                "ordinal": 1,
+                "column": "CalendarQuarter"
+              },
+              {
+                "name": "MonthName",
+                "ordinal": 2,
+                "column": "MonthName"
+              },
+              {
+                "name": "FullDateAlternateKey",
+                "ordinal": 3,
+                "column": "FullDateAlternateKey"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimGeography",
+        "columns": [
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "GeographyKey"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City"
+          },
+          {
+            "name": "StateProvinceCode",
+            "dataType": "string",
+            "sourceColumn": "StateProvinceCode"
+          },
+          {
+            "name": "StateProvinceName",
+            "dataType": "string",
+            "sourceColumn": "StateProvinceName"
+          },
+          {
+            "name": "CountryRegionCode",
+            "dataType": "string",
+            "sourceColumn": "CountryRegionCode"
+          },
+          {
+            "name": "CountryRegionName",
+            "dataType": "string",
+            "sourceColumn": "CountryRegionName"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    Common_DimGeography = Source{[Schema=\"Common\",Item=\"DimGeography\"]}[Data]",
+                "in",
+                "    Common_DimGeography"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Location",
+            "levels": [
+              {
+                "name": "CountryRegionName",
+                "ordinal": 0,
+                "column": "CountryRegionName"
+              },
+              {
+                "name": "StateProvinceName",
+                "ordinal": 1,
+                "column": "StateProvinceName"
+              },
+              {
+                "name": "City",
+                "ordinal": 2,
+                "column": "City"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimDepartment",
+        "columns": [
+          {
+            "name": "DepartmentKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DepartmentKey"
+          },
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DepartmentID"
+          },
+          {
+            "name": "DepartmentName",
+            "dataType": "string",
+            "sourceColumn": "DepartmentName"
+          },
+          {
+            "name": "GroupName",
+            "dataType": "string",
+            "sourceColumn": "GroupName"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    HR_DimDepartment = Source{[Schema=\"HR\",Item=\"DimDepartment\"]}[Data]",
+                "in",
+                "    HR_DimDepartment"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Organization",
+            "levels": [
+              {
+                "name": "GroupName",
+                "ordinal": 0,
+                "column": "GroupName"
+              },
+              {
+                "name": "DepartmentName",
+                "ordinal": 1,
+                "column": "DepartmentName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "FactCompensation",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeKey"
+          },
+          {
+            "name": "PayFrequency",
+            "dataType": "int64",
+            "sourceColumn": "PayFrequency"
+          },
+          {
+            "name": "Rate",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "Rate"
+          },
+          {
+            "name": "PreviousRate",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "PreviousRate"
+          },
+          {
+            "name": "ChangePct",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "ChangePct"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    HR_FactCompensation = Source{[Schema=\"HR\",Item=\"FactCompensation\"]}[Data]",
+                "in",
+                "    HR_FactCompensation"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rate Changes",
+            "expression": " COUNTROWS( FactCompensation )"
+          },
+          {
+            "name": "Average Rate",
+            "expression": " AVERAGE( FactCompensation[Rate] )"
+          },
+          {
+            "name": "Average % Change",
+            "expression": " AVERAGE( FactCompensation[ChangePct] )"
+          }
+        ]
+      },
+      {
+        "name": "DimShift",
+        "columns": [
+          {
+            "name": "ShiftKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ShiftKey"
+          },
+          {
+            "name": "ShiftID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ShiftID"
+          },
+          {
+            "name": "ShiftName",
+            "dataType": "string",
+            "sourceColumn": "ShiftName"
+          },
+          {
+            "name": "StartTime",
+            "dataType": "dateTime",
+            "sourceColumn": "StartTime"
+          },
+          {
+            "name": "EndTime",
+            "dataType": "dateTime",
+            "sourceColumn": "EndTime"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    HR_DimShift = Source{[Schema=\"HR\",Item=\"DimShift\"]}[Data]",
+                "in",
+                "    HR_DimShift"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimEmployee",
+        "columns": [
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeKey"
+          },
+          {
+            "name": "BusinessEntityID",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "BusinessEntityID"
+          },
+          {
+            "name": "FullName",
+            "dataType": "string",
+            "sourceColumn": "FullName"
+          },
+          {
+            "name": "PersonType",
+            "dataType": "string",
+            "sourceColumn": "PersonType"
+          },
+          {
+            "name": "OrganizationLevel",
+            "dataType": "int64",
+            "sourceColumn": "OrganizationLevel"
+          },
+          {
+            "name": "JobTitle",
+            "dataType": "string",
+            "sourceColumn": "JobTitle"
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age"
+          },
+          {
+            "name": "MaritalStatus",
+            "dataType": "string",
+            "sourceColumn": "MaritalStatus"
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "sourceColumn": "Gender"
+          },
+          {
+            "name": "HireDateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "HireDateKey"
+          },
+          {
+            "name": "SalariedFlag",
+            "dataType": "boolean",
+            "sourceColumn": "SalariedFlag"
+          },
+          {
+            "name": "VacationHours",
+            "dataType": "int64",
+            "sourceColumn": "VacationHours"
+          },
+          {
+            "name": "CurrentFlag",
+            "dataType": "boolean",
+            "sourceColumn": "CurrentFlag"
+          },
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "sourceColumn": "GeographyKey"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    HR_DimEmployee = Source{[Schema=\"HR\",Item=\"DimEmployee\"]}[Data]",
+                "in",
+                "    HR_DimEmployee"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Hires",
+            "expression": " CALCULATE( COUNTROWS(DimEmployee), USERELATIONSHIP(DimEmployee[HireDateKey], DimDate[DateKey]), DimEmployee[HireDateKey] <> -1 )"
+          }
+        ]
+      },
+      {
+        "name": "FactHeadcountMonthly",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DateKey"
+          },
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "EmployeeKey"
+          },
+          {
+            "name": "DepartmentKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DepartmentKey"
+          },
+          {
+            "name": "ShiftKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ShiftKey"
+          },
+          {
+            "name": "Headcount",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Headcount"
+          },
+          {
+            "name": "TenureMonths",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "TenureMonths"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/MARCO;DW_AdventureWorks\",",
+                "    HR_FactHeadcountMonthly = Source{[Schema=\"HR\",Item=\"FactHeadcountMonthly\"]}[Data]",
+                "in",
+                "    HR_FactHeadcountMonthly"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Employees",
+            "expression": " CALCULATE(SUM(FactHeadcountMonthly[Headcount]), LASTDATE(DimDate[FullDateAlternateKey]))"
+          },
+          {
+            "name": "Average Tenure (Months)",
+            "expression": " CALCULATE( AVERAGE( FactHeadcountMonthly[TenureMonths] ), LASTDATE( DimDate[FullDateAlternateKey] ) )"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ca9fd45e-8efc-42e9-b113-c79c7e2a998d",
+        "fromTable": "FactCompensation",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "d3019cc5-7aa8-4ffe-9233-ab329fbf4a1a",
+        "fromTable": "FactHeadcountMonthly",
+        "fromColumn": "DateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey"
+      },
+      {
+        "name": "8359863e-9c74-425a-94ee-d2b5a706d563",
+        "fromTable": "DimEmployee",
+        "fromColumn": "GeographyKey",
+        "toTable": "DimGeography",
+        "toColumn": "GeographyKey"
+      },
+      {
+        "name": "81105c21-4523-403b-a0e4-b3ee33931a79",
+        "fromTable": "FactHeadcountMonthly",
+        "fromColumn": "DepartmentKey",
+        "toTable": "DimDepartment",
+        "toColumn": "DepartmentKey"
+      },
+      {
+        "name": "2376ad82-7328-4ac9-b503-a1e83f2b292c",
+        "fromTable": "FactHeadcountMonthly",
+        "fromColumn": "ShiftKey",
+        "toTable": "DimShift",
+        "toColumn": "ShiftKey"
+      },
+      {
+        "name": "06930c5d-d376-43b8-a2c1-9a6ff97ac3bc",
+        "fromTable": "DimEmployee",
+        "fromColumn": "HireDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "isActive": false
+      },
+      {
+        "name": "4c39af20-2e7d-453b-b9bb-bb0f41769be7",
+        "fromTable": "FactCompensation",
+        "fromColumn": "EmployeeKey",
+        "toTable": "DimEmployee",
+        "toColumn": "EmployeeKey"
+      },
+      {
+        "name": "3af95c29-4f32-4d1f-b92c-82a24a9dc48d",
+        "fromTable": "FactHeadcountMonthly",
+        "fromColumn": "EmployeeKey",
+        "toTable": "DimEmployee",
+        "toColumn": "EmployeeKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
